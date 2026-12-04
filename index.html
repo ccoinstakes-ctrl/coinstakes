@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoinStakes — İllik 3x Yatırım Platforması</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-2: #0d1424;
+      --card: rgba(16, 25, 45, 0.88);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: rgba(13, 20, 36, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #041019;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #059669);
+      color: #03150e;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #180f02;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.24);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-lg {
+      padding: 16px 34px;
+      font-size: 1.1rem;
+      border-radius: 15px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Başlanğıc Ekranı */
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 6vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff, #a7f3d0, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    /* Kartlar və Formlar */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .auth-box {
+      max-width: 480px;
+      margin: 24px auto;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(7, 11, 20, 0.82);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Dashboard */
+    .account-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: rgba(10, 16, 30, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .stat-val.green { color: #34d399; }
+    .stat-val.blue { color: #38bdf8; }
+    .stat-val.gold { color: #fbbf24; }
+
+    .action-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Yatırım Siyahısı */
+    .inv-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .inv-item {
+      background: rgba(9, 15, 28, 0.9);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .inv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-locked {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-unlocked {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-withdrawn {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .inv-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .inv-metrics span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Bank Kartı Önizləməsi */
+    .bank-preview {
+      background: linear-gradient(135deg, #1e293b, #0f172a 55%, #064e3b);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bank-chip {
+      width: 38px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #fde68a, #d97706);
+      margin-bottom: 14px;
+    }
+
+    .bank-num {
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .bank-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      text-transform: uppercase;
+    }
+
+    /* Cədvəl */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      background: rgba(8, 13, 24, 0.9);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.9rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0e1628;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      max-width: 380px;
+      background: #111c33;
+      color: var(--text);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 13px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      z-index: 80;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .muted { color: var(--muted); }
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      border: 1px dashed rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand" onclick="handleBrandClick()">
+        <div class="brand-badge">CS</div>
+        <span>CoinStakes</span>
+      </div>
+      <div class="nav-actions" id="navActions"></div>
+    </header>
+
+    <!-- 1. BAŞLANĞIC EKRANI -->
+    <section id="screen-landing" class="screen active">
+      <div class="hero">
+        <div class="hero-pill">365 Günlük Real Təqvim • Dəqiq 3x Tamamlanma</div>
+        <h1>CoinStakes</h1>
+        <p>
+          Yatırımınızı qoyun, qoyulduğu gündən, saatdan, dəqiqədən və saniyədən etibarən real təqvimlə
+          365 gün ərzində dəyişkən gündəlik artımlarla hesablansın və düz 1 ilin tamamında tam 3 qatına çatsın.
+        </p>
+        <button id="startBtn" class="btn btn-primary btn-lg" type="button">Başla</button>
+      </div>
+    </section>
+
+    <!-- 2. QEYDİYYAT / GİRİŞ EKRANI -->
+    <section id="screen-auth" class="screen">
+      <div class="card auth-box">
+        <h2 class="card-title" id="authTitle">CoinStakes Qeydiyyat</h2>
+        <p class="card-sub" id="authSub">Davam etmək üçün istifadəçi məlumatlarınızı daxil edin və CoinStakes hesabınızı açın.</p>
+
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regName">Ad və Soyad</label>
+            <input type="text" id="regName" placeholder="Məsələn: Əli Məmmədov" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">E-poçt və ya Telefon</label>
+            <input type="text" id="regEmail" placeholder="ali@example.com və ya +994501234567" required />
+          </div>
+          <div class="form-group">
+            <label for="regPass">Şifrə</label>
+            <input type="password" id="regPass" placeholder="Şifrənizi daxil edin" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Qeydiyyatdan keç</button>
+        </form>
+
+        <form id="loginForm" style="display: none;">
+          <div class="form-group">
+            <label for="loginId">E-poçt və ya Telefon</label>
+            <input type="text" id="loginId" placeholder="E-poçt və ya telefon" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Şifrə</label>
+            <input type="password" id="loginPass" placeholder="Şifrəniz" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Daxil Ol</button>
+        </form>
+
+        <div style="margin-top: 14px; text-align: center;">
+          <button type="button" id="toggleAuthModeBtn" class="btn btn-secondary" style="width: 100%;">
+            Artıq hesabınız var? Giriş edin
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COINSTAKES HESABI -->
+    <section id="screen-account" class="screen">
+      <div class="card">
+        <div class="account-header">
+          <div>
+            <h2 class="card-title" id="accountUserTitle">CoinStakes Hesabı</h2>
+            <p class="muted" id="accountUserMeta" style="font-size: 0.88rem;"></p>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" onclick="openDepositModal()">Yatırım et</button>
+            <button type="button" class="btn btn-secondary" onclick="openWithdrawModal()">Çıxarış et</button>
+            <button type="button" class="btn btn-danger" onclick="logoutUser()">Çıxış</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">CoinStakes Cari Balans (Əsas + Toplam Artım)</div>
+            <div class="stat-val green" id="statCurrentTotal">0.00 ₼</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Qoyulmuş Əsas Yatırım</div>
+            <div class="stat-val blue" id="statPrincipal">0.00 ₼</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Toplanmış Gündəlik Artım</div>
+            <div class="stat-val gold" id="statGrowth">0.00 ₼</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">365 Gündə Tamamlanacaq Hədəf (3x)</div>
+            <div class="stat-val" id="statTarget3x">0.00 ₼</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Yatırımlarım (Real 365 Günlük Təqvim Hesabı)</h3>
+        <p class="card-sub">
+          Hər yatırım qoyulduğu dəqiq tarix, saat, dəqiqə və saniyədən hesablanır. Çıxarış yalnız düz 365 təqvim günü tamamlandıqda açılır.
+        </p>
+        <div id="investmentsContainer" class="inv-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. QAZANC BÖLMƏSİ (RR1030) -->
+    <section id="screen-profit" class="screen">
+      <div class="card">
+        <div class="account-header">
+          <div>
+            <h2 class="card-title">Qazanc Bölməsi (Kod: RR1030)</h2>
+            <p class="muted" style="font-size: 0.88rem;">
+              Bütün yatırımcıların qoyduğu dəqiq məbləğlər və ümumi fond. Buradan bütün pulları istənilən vaxt birdən çıxarış edə bilərsiniz.
+            </p>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-gold" onclick="openProfitWithdrawModal()">
+              Bütün Pulları Çıxarış Et
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="navigateTo('account')">
+              Hesaba Qayıt
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Hazırda Çıxarışa Hazır Ümumi Fond</div>
+            <div class="stat-val gold" id="profitAvailablePool">0.00 ₼</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">İndiyədək Bütün Yatırımcıların Qoyduğu Cəm</div>
+            <div class="stat-val blue" id="profitTotalDepositedAllTime">0.00 ₼</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Qazanc Bölməsindən Çıxarılmış Cəm</div>
+            <div class="stat-val green" id="profitTotalWithdrawn">0.00 ₼</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Bütün Yatırımcılar və Dəqiq Məbləğlər</h3>
+        <p class="card-sub">Sistemə pul yatıran hər bir istifadəçi, yatırdığı dəqiq məbləğ və qoyulma vaxtı aşağıda göstərilir.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>İstifadəçi</th>
+                <th>Əlaqə</th>
+                <th>Yatırdığı Dəqiq Məbləğ</th>
+                <th>365 Gündə 3x Hədəfi</th>
+                <th>Qoyulduğu Tarix və Saat</th>
+                <th>Çıxarış Statusu</th>
+              </tr>
+            </thead>
+            <tbody id="allInvestorsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL 1: YATIRIM ET -->
+  <div class="modal-backdrop" id="depositModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="card-title" style="margin:0;">Yatırım et</h3>
+        <button type="button" class="close-btn" onclick="closeModal('depositModal')">&times;</button>
+      </div>
+      <p class="card-sub">
+        Yatırmaq istədiyiniz məbləği və öz bank kartınızın məlumatlarını daxil edin. 365 gün tamamlandıqda məbləğ tam 3 qatına çatacaq.
+      </p>
+
+      <div class="bank-preview">
+        <div class="bank-chip"></div>
+        <div class="bank-num" id="prevCardNumber">•••• •••• •••• ••••</div>
+        <div class="bank-bottom">
+          <span id="prevCardHolder">KART SAHİBİ</span>
+          <span id="prevCardExpiry">AA/İİ</span>
+        </div>
+      </div>
+
+      <form id="depositForm">
+        <div class="form-group">
+          <label for="depAmount">Yatırım Məbləği (₼)</label>
+          <input type="number" id="depAmount" min="1" step="0.01" placeholder="Məsələn: 5000 və ya 7000" required />
+        </div>
+        <div class="form-group">
+          <label for="depCardHolder">Kart Sahibinin Adı və Soyadı</label>
+          <input type="text" id="depCardHolder" placeholder="Kartın üzərindəki ad soyad" required />
+        </div>
+        <div class="form-group">
+          <label for="depCardNumber">16 Rəqəmli Kart Nömrəsi</label>
+          <input type="text" id="depCardNumber" maxlength="19" placeholder="0000 0000 0000 0000" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="depCardExpiry">Son İstifadə Tarixi (AA/İİ)</label>
+            <input type="text" id="depCardExpiry" maxlength="5" placeholder="MM/YY" required />
+          </div>
+          <div class="form-group">
+            <label for="depCardCvv">CVV / CVC</label>
+            <input type="password" id="depCardCvv" maxlength="4" placeholder="123" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Kartla Yatırımı Təsdiqlə</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: İSTİFADƏÇİ ÇIXARIŞI -->
+  <div class="modal-backdrop" id="withdrawModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="card-title" style="margin:0;">Çıxarış et</h3>
+        <button type="button" class="close-btn" onclick="closeModal('withdrawModal')">&times;</button>
+      </div>
+      <div id="withdrawModalContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RR1030 QAZANC KODU GİRİŞİ -->
+  <div class="modal-backdrop" id="profitCodeModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="card-title" style="margin:0;">Qazanc Bölməsinə Giriş</h3>
+        <button type="button" class="close-btn" onclick="closeModal('profitCodeModal')">&times;</button>
+      </div>
+      <p class="card-sub">Qazanc bölməsini açmaq üçün giriş kodunu daxil edin.</p>
+      <form id="profitCodeForm">
+        <div class="form-group">
+          <label for="profitCodeInput">Kod</label>
+          <input type="text" id="profitCodeInput" placeholder="Kodu daxil edin" required />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Daxil Ol</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: QAZANC BÖLMƏSİNDƏ BÜTÜN PULLARI ÇIXARIŞ ET -->
+  <div class="modal-backdrop" id="profitWithdrawModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="card-title" style="margin:0;">Bütün Pulları Çıxarış Et</h3>
+        <button type="button" class="close-btn" onclick="closeModal('profitWithdrawModal')">&times;</button>
+      </div>
+      <p class="card-sub">
+        Fonddakı bütün vəsait (<strong id="modalProfitAmount">0.00 ₼</strong>) bir dəfəyə daxil etdiyiniz karta köçürüləcək.
+      </p>
+      <form id="profitWithdrawForm">
+        <div class="form-group">
+          <label for="pwHolder">Kart Sahibinin Adı və Soyadı</label>
+          <input type="text" id="pwHolder" placeholder="Kart sahibinin adı soyadı" required />
+        </div>
+        <div class="form-group">
+          <label for="pwCardNumber">16 Rəqəmli Kart Nömrəsi</label>
+          <input type="text" id="pwCardNumber" maxlength="19" placeholder="0000 0000 0000 0000" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pwExpiry">Son İstifadə Tarixi (AA/İİ)</label>
+            <input type="text" id="pwExpiry" maxlength="5" placeholder="MM/YY" required />
+          </div>
+          <div class="form-group">
+            <label for="pwCvv">CVV / CVC</label>
+            <input type="password" id="pwCvv" maxlength="4" placeholder="123" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Bütün Məbləği Çıxarış Et</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "coinstakes_persistent_state_v1";
+    const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const PROFIT_ACCESS_CODE = "RR1030";
+    let memoryStorage = null;
+
+    function readRawStorage() {
+      try {
+        if (window.localStorage) {
+          return window.localStorage.getItem(STORAGE_KEY);
+        }
+      } catch (e) {}
+      return memoryStorage;
+    }
+
+    function writeRawStorage(value) {
+      memoryStorage = value;
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, value);
+        }
+      } catch (e) {}
+    }
+
+    function defaultState() {
+      return {
+        users: [],
+        investments: [],
+        sessionUserId: null,
+        profitUnlocked: false,
+        profitPool: 0,
+        totalDepositedAllTime: 0,
+        totalWithdrawnFromProfit: 0,
+        activeScreen: "landing"
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = readRawStorage();
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          users: Array.isArray(parsed.users) ? parsed.users : [],
+          investments: Array.isArray(parsed.investments) ? parsed.investments : []
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      writeRawStorage(JSON.stringify(state));
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.borderColor = isError ? "rgba(239, 68, 68, 0.6)" : "rgba(16, 185, 129, 0.55)";
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function formatMoney(val) {
+      const num = Number(val) || 0;
+      return num.toLocaleString("az-AZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₼";
+    }
+
+    function formatDateTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleString("az-AZ", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function formatDuration(ms) {
+      if (ms <= 0) return "0 gün 00 saat 00 dəq 00 san";
+      const totalSec = Math.floor(ms / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${days} gün ${pad(hours)} saat ${pad(mins)} dəq ${pad(secs)} san`;
+    }
+
+    function generate365DaySchedule(principal) {
+      const targetTotal = principal * 3;
+      const extraTotal = targetTotal - principal;
+      const weights = [];
+      let sumWeights = 0;
+
+      for (let i = 0; i < 365; i++) {
+        const wave = 0.45 + Math.random() * 1.45;
+        const spike = (i % 17 === 0 || i % 29 === 0) ? 1.65 : 1.0;
+        const w = wave * spike;
+        weights.push(w);
+        sumWeights += w;
+      }
+
+      const cumulative = [0];
+      let runningExtra = 0;
+
+      for (let i = 0; i < 365; i++) {
+        if (i === 364) {
+          runningExtra = extraTotal;
+        } else {
+          const dayAdd = Math.round((extraTotal * (weights[i] / sumWeights)) * 100) / 100;
+          runningExtra = Math.min(extraTotal, Math.round((runningExtra + dayAdd) * 100) / 100);
+        }
+        cumulative.push(Number((principal + runningExtra).toFixed(2)));
+      }
+
+      return cumulative;
+    }
+
+    function computeInvestmentMetrics(inv, nowTs = Date.now()) {
+      const principal = Number(inv.amount) || 0;
+      const target3x = Number((principal * 3).toFixed(2));
+      const startTs = Number(inv.startTimestamp) || nowTs;
+      const endTs = startTs + YEAR_MS;
+      const elapsedMs = Math.max(0, nowTs - startTs);
+      const remainingMs = Math.max(0, endTs - nowTs);
+      const isCompleted = elapsedMs >= YEAR_MS;
+
+      let currentValue = principal;
+      if (isCompleted) {
+        currentValue = target3x;
+      } else {
+        const sched = Array.isArray(inv.schedule365) && inv.schedule365.length === 366
+          ? inv.schedule365
+          : null;
+        if (sched) {
+          const exactDays = elapsedMs / DAY_MS;
+          const dayIdx = Math.min(364, Math.floor(exactDays));
+          const frac = exactDays - dayIdx;
+          const valStart = sched[dayIdx];
+          const valEnd = sched[dayIdx + 1];
+          currentValue = Number((valStart + (valEnd - valStart) * frac).toFixed(2));
+        } else {
+          const ratio = Math.min(1, elapsedMs / YEAR_MS);
+          currentValue = Number((principal + (target3x - principal) * ratio).toFixed(2));
+        }
+      }
+
+      const growthEarned = Number(Math.max(0, currentValue - principal).toFixed(2));
+      const progressPct = Math.min(100, (elapsedMs / YEAR_MS) * 100);
+
+      return {
+        principal,
+        target3x,
+        startTs,
+        endTs,
+        elapsedMs,
+        remainingMs,
+        isCompleted,
+        currentValue,
+        growthEarned,
+        progressPct
+      };
+    }
+
+    function getCurrentUser() {
+      if (!state.sessionUserId) return null;
+      return state.users.find((u) => u.id === state.sessionUserId) || null;
+    }
+
+    function navigateTo(screenName) {
+      state.activeScreen = screenName;
+      saveState();
+      renderApp();
+    }
+
+    function handleBrandClick() {
+      const user = getCurrentUser();
+      if (user) {
+        navigateTo("account");
+      } else {
+        navigateTo("landing");
+      }
+    }
+
+    function openProfitGate() {
+      if (state.profitUnlocked) {
+        navigateTo("profit");
+      } else {
+        document.getElementById("profitCodeInput").value = "";
+        document.getElementById("profitCodeModal").classList.add("open");
+        setTimeout(() => document.getElementById("profitCodeInput").focus(), 50);
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function renderNavbar() {
+      const nav = document.getElementById("navActions");
+      const user = getCurrentUser();
+      let html = "";
+
+      if (user) {
+        html += `<button type="button" class="btn btn-secondary" onclick="navigateTo('account')">Hesabım</button>`;
+      } else {
+        html += `<button type="button" class="btn btn-secondary" onclick="navigateTo('auth')">Qeydiyyat / Giriş</button>`;
+      }
+
+      html += `<button type="button" class="btn btn-gold" onclick="openProfitGate()">Qazanc</button>`;
+      nav.innerHTML = html;
+    }
+
+    function renderAccountScreen() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      document.getElementById("accountUserTitle").textContent = `CoinStakes Hesabı — ${user.name}`;
+      document.getElementById("accountUserMeta").textContent = `Əlaqə: ${user.contact} • Qeydiyyat: ${formatDateTime(user.createdAt)}`;
+
+      const nowTs = Date.now();
+      const userInvs = state.investments.filter((i) => i.userId === user.id && !i.withdrawn);
+
+      let totalPrincipal = 0;
+      let totalGrowth = 0;
+      let totalCurrent = 0;
+      let totalTarget3x = 0;
+
+      userInvs.forEach((inv) => {
+        const m = computeInvestmentMetrics(inv, nowTs);
+        totalPrincipal += m.principal;
+        totalGrowth += m.growthEarned;
+        totalCurrent += m.currentValue;
+        totalTarget3x += m.target3x;
+      });
+
+      document.getElementById("statCurrentTotal").textContent = formatMoney(totalCurrent);
+      document.getElementById("statPrincipal").textContent = formatMoney(totalPrincipal);
+      document.getElementById("statGrowth").textContent = formatMoney(totalGrowth);
+      document.getElementById("statTarget3x").textContent = formatMoney(totalTarget3x);
+
+      const listEl = document.getElementById("investmentsContainer");
+      const allUserInvs = state.investments.filter((i) => i.userId === user.id);
+
+      if (allUserInvs.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Hələ ki yatırımınız yoxdur. "Yatırım et" düyməsinə basıb kart məlumatlarınızla yatırım edə bilərsiniz.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = allUserInvs
+        .slice()
+        .reverse()
+        .map((inv) => {
+          const m = computeInvestmentMetrics(inv, nowTs);
+          let statusBadge = `<span class="badge badge-locked">Kilidli (365 Gün Gözlənilir)</span>`;
+          let timeInfo = `Qalan vaxt: <strong>${formatDuration(m.remainingMs)}</strong>`;
+
+          if (inv.withdrawn) {
+            statusBadge = `<span class="badge badge-withdrawn">Çıxarış Edilib</span>`;
+            timeInfo = `Çıxarış tarixi: <strong>${formatDateTime(inv.withdrawnAt)}</strong>`;
+          } else if (m.isCompleted) {
+            statusBadge = `<span class="badge badge-unlocked">365 Gün Tamamlandı — Çıxarışa Hazırdır (3x)</span>`;
+            timeInfo = `Tamamlanma vaxtı: <strong>${formatDateTime(m.endTs)}</strong>`;
+          }
+
+          return `
+            <div class="inv-item">
+              <div class="inv-top">
+                <div>
+                  <strong>Yatırım: ${formatMoney(m.principal)}</strong>
+                  <div class="muted" style="font-size: 0.82rem;">Başlanğıc: ${formatDateTime(m.startTs)} • Kart: •••• ${inv.cardLast4}</div>
+                </div>
+                ${statusBadge}
+              </div>
+              <div style="font-size: 0.88rem; color: #e2e8f0;">${timeInfo}</div>
+              <div class="progress-wrap">
+                <div class="progress-bar" style="width: ${m.progressPct.toFixed(4)}%;"></div>
+              </div>
+              <div class="inv-metrics">
+                <div><span>Cari Dəyər</span><strong>${formatMoney(inv.withdrawn ? inv.withdrawnAmount : m.currentValue)}</strong></div>
+                <div><span>Toplanan Artım</span><strong>+${formatMoney(m.growthEarned)}</strong></div>
+                <div><span>365-ci Gün Hədəfi (3x)</span><strong>${formatMoney(m.target3x)}</strong></div>
+                <div><span>Təqvim İrəliləyişi</span><strong>${m.progressPct.toFixed(2)}%</strong></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderProfitScreen() {
+      document.getElementById("profitAvailablePool").textContent = formatMoney(state.profitPool);
+      document.getElementById("profitTotalDepositedAllTime").textContent = formatMoney(state.totalDepositedAllTime);
+      document.getElementById("profitTotalWithdrawn").textContent = formatMoney(state.totalWithdrawnFromProfit);
+
+      const tbody = document.getElementById("allInvestorsTableBody");
+      const nowTs = Date.now();
+
+      if (state.investments.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color: var(--muted); padding: 22px;">Hələ ki heç bir yatırımcı yatırım etməyib.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.investments
+        .slice()
+        .reverse()
+        .map((inv, idx) => {
+          const user = state.users.find((u) => u.id === inv.userId);
+          const m = computeInvestmentMetrics(inv, nowTs);
+          const statusText = inv.withdrawn
+            ? `<span class="badge badge-withdrawn">Çıxarılıb</span>`
+            : m.isCompleted
+              ? `<span class="badge badge-unlocked">365 Gün Bitib</span>`
+              : `<span class="badge badge-locked">Qalır: ${formatDuration(m.remainingMs)}</span>`;
+
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${user ? escapeHtml(user.name) : "İstifadəçi"}</strong></td>
+              <td>${user ? escapeHtml(user.contact) : "-"}</td>
+              <td><strong style="color:#34d399;">${formatMoney(m.principal)}</strong></td>
+              <td>${formatMoney(m.target3x)}</td>
+              <td>${formatDateTime(m.startTs)}</td>
+              <td>${statusText}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderApp() {
+      renderNavbar();
+
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      const user = getCurrentUser();
+      let targetScreen = state.activeScreen;
+
+      if (targetScreen === "account" && !user) {
+        targetScreen = "auth";
+      }
+      if (targetScreen === "profit" && !state.profitUnlocked) {
+        targetScreen = "landing";
+      }
+
+      const screenEl = document.getElementById(`screen-${targetScreen}`);
+      if (screenEl) screenEl.classList.add("active");
+
+      if (targetScreen === "account") {
+        renderAccountScreen();
+      } else if (targetScreen === "profit") {
+        renderProfitScreen();
+      }
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const user = getCurrentUser();
+      if (user) {
+        navigateTo("account");
+      } else {
+        navigateTo("auth");
+      }
+    });
+
+    let isLoginMode = false;
+    document.getElementById("toggleAuthModeBtn").addEventListener("click", () => {
+      isLoginMode = !isLoginMode;
+      document.getElementById("registerForm").style.display = isLoginMode ? "none" : "block";
+      document.getElementById("loginForm").style.display = isLoginMode ? "block" : "none";
+      document.getElementById("authTitle").textContent = isLoginMode ? "CoinStakes Giriş" : "CoinStakes Qeydiyyat";
+      document.getElementById("authSub").textContent = isLoginMode
+        ? "Mövcud CoinStakes hesabınıza daxil olun."
+        : "Davam etmək üçün istifadəçi məlumatlarınızı daxil edin və CoinStakes hesabınızı açın.";
+      document.getElementById("toggleAuthModeBtn").textContent = isLoginMode
+        ? "Yeni hesab yaratmaq istəyirsiniz? Qeydiyyat"
+        : "Artıq hesabınız var? Giriş edin";
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const contact = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPass").value;
+
+      if (!name || !contact || !pass) {
+        showToast("Bütün xanaları doldurun.", true);
+        return;
+      }
+
+      const existing = state.users.find((u) => u.contact.toLowerCase() === contact.toLowerCase());
+      if (existing) {
+        showToast("Bu əlaqə vasitəsi ilə hesab artıq mövcuddur. Giriş edin.", true);
+        return;
+      }
+
+      const newUser = {
+        id: "usr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        name,
+        contact,
+        pass,
+        createdAt: Date.now()
+      };
+
+      state.users.push(newUser);
+      state.sessionUserId = newUser.id;
+      saveState();
+      e.target.reset();
+      showToast("Qeydiyyat tamamlandı! CoinStakes hesabınız açıldı.");
+      navigateTo("account");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const contact = document.getElementById("loginId").value.trim();
+      const pass = document.getElementById("loginPass").value;
+
+      const user = state.users.find(
+        (u) => u.contact.toLowerCase() === contact.toLowerCase() && u.pass === pass
+      );
+      if (!user) {
+        showToast("Məlumatlar yanlışdır.", true);
+        return;
+      }
+
+      state.sessionUserId = user.id;
+      saveState();
+      e.target.reset();
+      showToast(`Xoş gəldiniz, ${user.name}!`);
+      navigateTo("account");
+    });
+
+    function logoutUser() {
+      state.sessionUserId = null;
+      saveState();
+      navigateTo("landing");
+      showToast("Hesabdan çıxış edildi.");
+    }
+
+    function formatCardInput(val) {
+      const digits = val.replace(/\D/g, "").slice(0, 16);
+      return digits.replace(/(.{4})/g, "$1 ").trim();
+    }
+
+    function formatExpiryInput(val) {
+      const digits = val.replace(/\D/g, "").slice(0, 4);
+      if (digits.length >= 3) {
+        return digits.slice(0, 2) + "/" + digits.slice(2);
+      }
+      return digits;
+    }
+
+    document.getElementById("depCardNumber").addEventListener("input", (e) => {
+      e.target.value = formatCardInput(e.target.value);
+      document.getElementById("prevCardNumber").textContent = e.target.value || "•••• •••• •••• ••••";
+    });
+
+    document.getElementById("depCardHolder").addEventListener("input", (e) => {
+      document.getElementById("prevCardHolder").textContent = e.target.value.trim() || "KART SAHİBİ";
+    });
+
+    document.getElementById("depCardExpiry").addEventListener("input", (e) => {
+      e.target.value = formatExpiryInput(e.target.value);
+      document.getElementById("prevCardExpiry").textContent = e.target.value || "AA/İİ";
+    });
+
+    document.getElementById("pwCardNumber").addEventListener("input", (e) => {
+      e.target.value = formatCardInput(e.target.value);
+    });
+
+    document.getElementById("pwExpiry").addEventListener("input", (e) => {
+      e.target.value = formatExpiryInput(e.target.value);
+    });
+
+    function openDepositModal() {
+      if (!getCurrentUser()) {
+        navigateTo("auth");
+        return;
+      }
+      document.getElementById("depositForm").reset();
+      document.getElementById("prevCardNumber").textContent = "•••• •••• •••• ••••";
+      document.getElementById("prevCardHolder").textContent = "KART SAHİBİ";
+      document.getElementById("prevCardExpiry").textContent = "AA/İİ";
+      document.getElementById("depositModal").classList.add("open");
+    }
+
+    document.getElementById("depositForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const amount = parseFloat(document.getElementById("depAmount").value);
+      const holder = document.getElementById("depCardHolder").value.trim();
+      const rawCard = document.getElementById("depCardNumber").value.replace(/\D/g, "");
+      const expiry = document.getElementById("depCardExpiry").value.trim();
+      const cvv = document.getElementById("depCardCvv").value.trim();
+
+      if (!amount || amount <= 0) {
+        showToast("Düzgün yatırım məbləği daxil edin.", true);
+        return;
+      }
+      if (!holder) {
+        showToast("Kart sahibinin adını daxil edin.", true);
+        return;
+      }
+      if (rawCard.length < 16) {
+        showToast("16 rəqəmli kart nömrəsini tam daxil edin.", true);
+        return;
+      }
+      if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+        showToast("Son istifadə tarixini AA/İİ formatında daxil edin.", true);
+        return;
+      }
+      if (cvv.length < 3) {
+        showToast("CVV kodunu daxil edin.", true);
+        return;
+      }
+
+      const nowTs = Date.now();
+      const inv = {
+        id: "inv_" + nowTs + "_" + Math.random().toString(36).slice(2, 7),
+        userId: user.id,
+        amount: Number(amount.toFixed(2)),
+        startTimestamp: nowTs,
+        schedule365: generate365DaySchedule(amount),
+        cardLast4: rawCard.slice(-4),
+        cardHolder: holder,
+        withdrawn: false,
+        withdrawnAt: null,
+        withdrawnAmount: 0
+      };
+
+      state.investments.push(inv);
+      state.profitPool = Number((state.profitPool + inv.amount).toFixed(2));
+      state.totalDepositedAllTime = Number((state.totalDepositedAllTime + inv.amount).toFixed(2));
+      saveState();
+
+      closeModal("depositModal");
+      renderAccountScreen();
+      if (state.activeScreen === "profit") renderProfitScreen();
+      showToast(`${formatMoney(inv.amount)} yatırım qeydə alındı. 365 günlük real təqvim sayğacı başladı.`);
+    });
+
+    function openWithdrawModal() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const nowTs = Date.now();
+      const userInvs = state.investments.filter((i) => i.userId === user.id && !i.withdrawn);
+      const unlockedInvs = userInvs.filter((i) => computeInvestmentMetrics(i, nowTs).isCompleted);
+      const lockedInvs = userInvs.filter((i) => !computeInvestmentMetrics(i, nowTs).isCompleted);
+
+      const box = document.getElementById("withdrawModalContent");
+
+      if (unlockedInvs.length === 0) {
+        let lockedHtml = "";
+        if (lockedInvs.length > 0) {
+          lockedHtml = lockedInvs
+            .map((inv) => {
+              const m = computeInvestmentMetrics(inv, nowTs);
+              return `<div style="padding:10px; border-radius:10px; background:rgba(15,23,42,0.85); margin-bottom:8px; font-size:0.88rem;">
+                <strong>${formatMoney(m.principal)}</strong> yatırım — qalan vaxt: <strong>${formatDuration(m.remainingMs)}</strong>
+              </div>`;
+            })
+            .join("");
+        } else {
+          lockedHtml = `<p class="muted">Aktiv çıxarıla bilən yatırımınız yoxdur.</p>`;
+        }
+
+        box.innerHTML = `
+          <p class="card-sub" style="color:#fcd34d;">
+            Çıxarış kilidlidir! Vəsait yalnız qoyulduğu vaxtdan düz 365 təqvim günü (1 il) tamamlandıqda çıxarıla bilər.
+          </p>
+          ${lockedHtml}
+        `;
+      } else {
+        const totalUnlocked = unlockedInvs.reduce((acc, i) => acc + computeInvestmentMetrics(i, nowTs).currentValue, 0);
+        box.innerHTML = `
+          <p class="card-sub">
+            365 günü tamamlanmış vəsaitiniz: <strong style="color:#34d399;">${formatMoney(totalUnlocked)}</strong>. Vəsaiti köçürmək üçün kart məlumatlarınızı yazın.
+          </p>
+          <form id="userUnlockedWithdrawForm">
+            <div class="form-group">
+              <label for="uwHolder">Kart Sahibinin Adı və Soyadı</label>
+              <input type="text" id="uwHolder" required />
+            </div>
+            <div class="form-group">
+              <label for="uwCard">16 Rəqəmli Kart Nömrəsi</label>
+              <input type="text" id="uwCard" maxlength="19" placeholder="0000 0000 0000 0000" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Çıxarışı Tamamla (${formatMoney(totalUnlocked)})</button>
+          </form>
+        `;
+
+        document.getElementById("uwCard").addEventListener("input", (e) => {
+          e.target.value = formatCardInput(e.target.value);
+        });
+
+        document.getElementById("userUnlockedWithdrawForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const holder = document.getElementById("uwHolder").value.trim();
+          const rawCard = document.getElementById("uwCard").value.replace(/\D/g, "");
+          if (!holder || rawCard.length < 16) {
+            showToast("Kart sahibinin adını və 16 rəqəmli kart nömrəsini düzgün daxil edin.", true);
+            return;
+          }
+
+          const tsNow = Date.now();
+          let paid = 0;
+          state.investments.forEach((inv) => {
+            if (inv.userId === user.id && !inv.withdrawn) {
+              const m = computeInvestmentMetrics(inv, tsNow);
+              if (m.isCompleted) {
+                inv.withdrawn = true;
+                inv.withdrawnAt = tsNow;
+                inv.withdrawnAmount = m.currentValue;
+                paid += m.currentValue;
+              }
+            }
+          });
+
+          saveState();
+          closeModal("withdrawModal");
+          renderAccountScreen();
+          showToast(`${formatMoney(paid)} məbləğ •••• ${rawCard.slice(-4)} kartına çıxarıldı.`);
+        });
+      }
+
+      document.getElementById("withdrawModal").classList.add("open");
+    }
+
+    document.getElementById("profitCodeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("profitCodeInput").value.trim();
+      if (code === PROFIT_ACCESS_CODE) {
+        state.profitUnlocked = true;
+        saveState();
+        closeModal("profitCodeModal");
+        navigateTo("profit");
+        showToast("Qazanc bölməsi açıldı.");
+      } else {
+        showToast("Kod yanlışdır!", true);
+      }
+    });
+
+    function openProfitWithdrawModal() {
+      if (state.profitPool <= 0) {
+        showToast("Qazanc fondunda çıxarılacaq məbləğ yoxdur.", true);
+        return;
+      }
+      document.getElementById("modalProfitAmount").textContent = formatMoney(state.profitPool);
+      document.getElementById("profitWithdrawForm").reset();
+      document.getElementById("profitWithdrawModal").classList.add("open");
+    }
+
+    document.getElementById("profitWithdrawForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const holder = document.getElementById("pwHolder").value.trim();
+      const rawCard = document.getElementById("pwCardNumber").value.replace(/\D/g, "");
+      const expiry = document.getElementById("pwExpiry").value.trim();
+      const cvv = document.getElementById("pwCvv").value.trim();
+
+      if (!holder || rawCard.length < 16 || !/^\d{2}\/\d{2}$/.test(expiry) || cvv.length < 3) {
+        showToast("Bütün kart məlumatlarını düzgün daxil edin.", true);
+        return;
+      }
+
+      const amountToWithdraw = state.profitPool;
+      if (amountToWithdraw <= 0) {
+        showToast("Çıxarılacaq məbləğ yoxdur.", true);
+        return;
+      }
+
+      state.profitPool = 0;
+      state.totalWithdrawnFromProfit = Number((state.totalWithdrawnFromProfit + amountToWithdraw).toFixed(2));
+      saveState();
+
+      closeModal("profitWithdrawModal");
+      renderProfitScreen();
+      showToast(`${formatMoney(amountToWithdraw)} bütün vəsait •••• ${rawCard.slice(-4)} kartına çıxarıldı.`);
+    });
+
+    setInterval(() => {
+      if (state.activeScreen === "account") {
+        renderAccountScreen();
+      } else if (state.activeScreen === "profit") {
+        renderProfitScreen();
+      }
+    }, 1000);
+
+    renderApp();
+  </script>
+</body>
+</html>
